@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Log In — Igris</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0e14; color: #e6f1ff; font-family: 'Segoe UI', sans-serif;
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+        }
+        .bg-glow {
+            position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+            width: 500px; height: 500px; background: radial-gradient(circle, #00e0ff22, transparent 70%);
+            pointer-events: none;
+        }
+        .card {
+            background: #0d131b; border: 1px solid #1c2733; border-radius: 16px;
+            padding: 40px; width: 380px; z-index: 1; animation: fadeUp 0.6s ease;
+        }
+        @keyframes fadeUp { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .logo { display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 26px; text-decoration: none; }
+        .logo-dot { width: 12px; height: 12px; border-radius: 50%; background: #00e0ff; box-shadow: 0 0 12px #00e0ff; }
+        .logo span { color: #00e0ff; font-weight: 600; letter-spacing: 2px; font-size: 18px; }
+
+        h1 { font-size: 22px; text-align: center; margin-bottom: 6px; }
+        .sub { text-align: center; color: #8fa3b8; font-size: 13px; margin-bottom: 28px; }
+
+        label { font-size: 12px; color: #8fa3b8; display: block; margin-bottom: 6px; }
+        input {
+            width: 100%; background: #0a0e14; border: 1px solid #1c2733; color: #e6f1ff;
+            padding: 12px 14px; border-radius: 8px; font-size: 14px; margin-bottom: 18px; outline: none;
+            transition: border-color 0.2s;
+        }
+        input:focus { border-color: #00e0ff; }
+
+        button {
+            width: 100%; background: #00e0ff; color: #0a0e14; border: none; padding: 13px;
+            border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.2s;
+        }
+        button:hover { background: #33e8ff; }
+
+        .error { color: #ff6b6b; font-size: 12px; margin-bottom: 14px; display: none; }
+        .foot { text-align: center; margin-top: 20px; font-size: 13px; color: #8fa3b8; }
+        .foot a { color: #00e0ff; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<div class="card">
+    <a href="index.html" class="logo"><div class="logo-dot"></div><span>IGRIS</span></a>
+    <h1>Welcome back</h1>
+    <div class="sub">Log in to continue to your dashboard</div>
+
+    <div class="error" id="errorMsg"></div>
+
+    <label>Email</label>
+    <input type="email" id="email" placeholder="you@example.com">
+
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Your password">
+
+    <button onclick="login()">Log In</button>
+
+    <div class="foot">New here? <a href="signup.html">Create an account</a></div>
+</div>
+
+<script>
+    function login() {
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const errorMsg = document.getElementById("errorMsg");
+
+        const stored = localStorage.getItem("igris_user");
+        if (!stored) {
+            errorMsg.innerText = "No account found. Please sign up first.";
+            errorMsg.style.display = "block";
+            return;
+        }
+
+        const user = JSON.parse(stored);
+        if (user.email === email && user.password === password) {
+            window.location.href = "dashboard.html";
+        } else {
+            errorMsg.innerText = "Incorrect email or password.";
+            errorMsg.style.display = "block";
+        }
+    }
+</script>
+
+</body>
+</html>
